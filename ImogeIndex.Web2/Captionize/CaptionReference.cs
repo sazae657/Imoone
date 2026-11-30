@@ -239,4 +239,189 @@ details.use_cases = ["海水浴", "写真撮影", "レジャー", "観光", "ス
 """;
 
     #endregion
+
+    #region GEMMA_07
+    public const string GEMMA_07 = """
+"time_of_day = "wide""
+"dominant_color_palette = "モノクローム（黒と白）""
+"people_count = 2"
+"keywords = ["男性", "少年", "漫画風", "弱肉強食", "対比"]"
+
+"details.scene = "漫画の二分割構図で、左側に筋肉質の男性、右側に驚いた少年が描かれた室内シーン。""
+"details.subjects = "二人の人物が画面に配置され、男性は笑顔で少年を睨みつけており、少年は恐怖と驚きで叫んでいる。""
+"details.action = "男性は上半身裸で胸を張り、少年はポロシャツを着てドアの前で叫んでいる状態。""
+"details.mood = "緊迫感と危険な空気。""
+"details.shot_type = "wide""
+"details.impression = "弱肉強食の世界を象徴する、漫画的でコントラストの強いシーン。""
+"details.costume = ["上半身裸", "ポロシャツ"]"
+"details.objects = ["ドア", "背景の壁"]"
+"details.use_cases = ["漫画のシーン", "アニメーション素材", "SNS投稿用画像"]"
+""";
+    public const string GEMMA_07_C = """
+time_of_day = "wide"
+dominant_color_palette = "モノクローム（黒と白）"
+people_count = 2
+keywords = ["男性", "少年", "漫画風", "弱肉強食", "対比"]
+
+details.scene = "漫画の二分割構図で、左側に筋肉質の男性、右側に驚いた少年が描かれた室内シーン。"
+details.subjects = "二人の人物が画面に配置され、男性は笑顔で少年を睨みつけており、少年は恐怖と驚きで叫んでいる。"
+details.action = "男性は上半身裸で胸を張り、少年はポロシャツを着てドアの前で叫んでいる状態。"
+details.mood = "緊迫感と危険な空気。"
+details.shot_type = "wide"
+details.impression = "弱肉強食の世界を象徴する、漫画的でコントラストの強いシーン。"
+details.costume = ["上半身裸", "ポロシャツ"]
+details.objects = ["ドア", "背景の壁"]
+details.use_cases = ["漫画のシーン", "アニメーション素材", "SNS投稿用画像"]
+""";
+    #endregion
+
+    #region GEMMA_08
+    public const string GEMMA_08 = """
+"time_of_day = "emergency""
+"dominant_color_palette = "白、黒、青、ピンクのコントラスト"
+"people_count = 2"
+"keywords = ["アニメキャラクター", "H要素", "ファンザゲームス", "抱擁"]"
+
+"details.scene = "室内で、二人のアニメキャラクターが抱き合うシーン。照明は明るく、背景はぼかされている。""
+"details.subjects = "二人の女性キャラクターが密接に体を寄せ合っている。一人は黒髪で赤いヘッドバンド、もう一人は青髪で白い制服風の衣装を着ている。""
+"details.action = "二人は激しく抱き合い、身体を重ねて性的なポーズをとっている。表情は情熱的で、口を開けており、動きは静止している。""
+"details.mood = "情熱的で性的な雰囲気。"
+"details.shot_type = "close-up""
+"details.impression = "アニメ風のイラストで、性的な描写が目立つ。タイトルに「勝ってもH」とあるため、ゲームの宣伝画像と思われる。""
+"details.costume = ["黒いトップスとショートパンツ", "白い制服風の衣装", "赤いヘッドバンド", "青い髪"]"
+"details.objects = ["腕時計", "背景の家具"]"
+"details.use_cases = ["ゲームの宣伝画像", "成人向けコンテンツの表紙", "ウェブサイトのバナー"]"
+""";
+    public const string GEMMA_08_C = """
+time_of_day = "emergency"
+dominant_color_palette = "白、黒、青、ピンクのコントラスト"
+people_count = 2
+keywords = ["アニメキャラクター", "H要素", "ファンザゲームス", "抱擁"]
+
+details.scene = "室内で、二人のアニメキャラクターが抱き合うシーン。照明は明るく、背景はぼかされている。"
+details.subjects = "二人の女性キャラクターが密接に体を寄せ合っている。一人は黒髪で赤いヘッドバンド、もう一人は青髪で白い制服風の衣装を着ている。"
+details.action = "二人は激しく抱き合い、身体を重ねて性的なポーズをとっている。表情は情熱的で、口を開けており、動きは静止している。"
+details.mood = "情熱的で性的な雰囲気。"
+details.shot_type = "close-up"
+details.impression = "アニメ風のイラストで、性的な描写が目立つ。タイトルに「勝ってもH」とあるため、ゲームの宣伝画像と思われる。"
+details.costume = ["黒いトップスとショートパンツ", "白い制服風の衣装", "赤いヘッドバンド", "青い髪"]
+details.objects = ["腕時計", "背景の家具"]
+details.use_cases = ["ゲームの宣伝画像", "成人向けコンテンツの表紙", "ウェブサイトのバナー"]
+""";
+    #endregion
+
+    #region GEMMA_09
+    public const string GEMMA_09 = """
+"predawn"
+"パープルとピンクのグラデーション"
+0
+["アートワーク", "ゲーム広告", "アニメ風キャラクター"]
+details.scene = "暗い背景にピンク色の文字でゲームの広告が表示されている。"
+details.subjects = "アニメ風の女性キャラクターが描かれており、その右側にはゲームのタイトルと制作会社のロゴが表示されている。"
+details.action = "女性キャラクターは横になっており、手を胸元に当てている姿勢で、目を閉じてリラックスしているように見える。"
+details.mood = "性的なトーンで、ゲームの宣伝としての意図が強い。"
+details.shot_type = "static"
+details.impression = "ゲームの広告で、性的な要素が強調されている。"
+["アニメ風の服", "下着"]
+["女性キャラクター", "テキスト", "ロゴ"]
+["ゲームの宣伝", "アートワークの展示", "広告"]
+""";
+    public const string GEMMA_09_C = """
+time_of_day = "predawn"
+dominant_color_palette = "パープルとピンクのグラデーション"
+people_count = 0
+keywords = ["アートワーク", "ゲーム広告", "アニメ風キャラクター"]
+details.scene = "暗い背景にピンク色の文字でゲームの広告が表示されている。"
+details.subjects = "アニメ風の女性キャラクターが描かれており、その右側にはゲームのタイトルと制作会社のロゴが表示されている。"
+details.action = "女性キャラクターは横になっており、手を胸元に当てている姿勢で、目を閉じてリラックスしているように見える。"
+details.mood = "性的なトーンで、ゲームの宣伝としての意図が強い。"
+details.shot_type = "static"
+details.impression = "ゲームの広告で、性的な要素が強調されている。"
+details.costume = ["アニメ風の服", "下着"]
+details.objects = ["女性キャラクター", "テキスト", "ロゴ"]
+details.use_cases = ["ゲームの宣伝", "アートワークの展示", "広告"]
+""";
+    #endregion
+
+    #region GEMMA_10
+    // 変なｴｽｹーﾌﾟ
+    public const string GEMMA_10 = """
+"time_of_day = \"emergency\""
+"dominant_color_palette = \"暖色系のトーン\""
+"people_count = 1"
+"keywords = [\"バーチャル風俗\", \"マッサージ\", \"VR\", \"広告\"]"
+
+"details.scene = \"室内で、温かみのある照明の下でマッサージが行われている様子。\""
+"details.subjects = \"3Dアバターが仰向けに寝ており、別の人物が背中をマッサージしている。\""
+"details.action = \"マッサージ師が手を使って3Dアバターの背中をマッサージしている静止状態。\""
+"details.mood = \"リラックスした雰囲気\""
+"details.shot_type = \"close-up\""
+"details.impression = \"落ち着いた雰囲気で、バーチャル風俗のサービスを紹介する広告画像。\""
+"details.costume = [\"裸の上半身\", \"マッサージ師の服は見えない\"]"
+"details.objects = [\"マッサージの道具\", \"布団\", \"広告のテキスト\"]"
+"details.use_cases = [\"バーチャル風俗の広告\", \"サービス紹介\", \"リラクゼーションのイメージ作成\"]"
+""";
+    public const string GEMMA_10_C = """
+time_of_day = "emergency"
+dominant_color_palette = "暖色系のトーン"
+people_count = 1
+keywords = ["バーチャル風俗", "マッサージ", "VR", "広告"]
+
+details.scene = "室内で、温かみのある照明の下でマッサージが行われている様子。"
+details.subjects = "3Dアバターが仰向けに寝ており、別の人物が背中をマッサージしている。"
+details.action = "マッサージ師が手を使って3Dアバターの背中をマッサージしている静止状態。"
+details.mood = "リラックスした雰囲気"
+details.shot_type = "close-up"
+details.impression = "落ち着いた雰囲気で、バーチャル風俗のサービスを紹介する広告画像。"
+details.costume = ["裸の上半身", "マッサージ師の服は見えない"]
+details.objects = ["マッサージの道具", "布団", "広告のテキスト"]
+details.use_cases = ["バーチャル風俗の広告", "サービス紹介", "リラクゼーションのイメージ作成"]
+""";
+    #endregion
+
+
+    #region GEMMA_11
+    // arrayに,が抜けてる
+    public const string GEMMA_11 = """
+time_of_day = "emergency"
+dominant_color_palette = "虹色のグラデーションと輝く光"
+people_count = 0
+keywords = ["最大5,000,000キャッシュバッ" "閃光" "ゲーム画面"]
+
+details.scene = "虹色の背景に光が放射状に広がるゲーム画面で、大きな文字が表示されている。"
+details.subjects = "画像内には人物はいない。"
+details.action = "画面に「最大5,000,000キャッシュバッ」というテキストが表示されている。"
+details.mood = "華やかで賑やかな印象。"
+details.shot_type = "emergency"
+details.impression = "ゲームの報酬画面で、目を引くカラフルなデザインと数字が特徴的。"
+details.costume = []
+details.objects = ["テキスト" "光のエフェクト"]
+details.use_cases = ["ゲームの報酬表示" "イベント告知"]
+""";
+    public const string GEMMA_11_C = """
+time_of_day = "emergency"
+dominant_color_palette = "虹色のグラデーションと輝く光"
+people_count = 0
+keywords = ["最大5,000,000キャッシュバッ", "閃光", "ゲーム画面"]
+
+details.scene = "虹色の背景に光が放射状に広がるゲーム画面で、大きな文字が表示されている。"
+details.subjects = "画像内には人物はいない。"
+details.action = "画面に「最大5,000,000キャッシュバッ」というテキストが表示されている。"
+details.mood = "華やかで賑やかな印象。"
+details.shot_type = "emergency"
+details.impression = "ゲームの報酬画面で、目を引くカラフルなデザインと数字が特徴的。"
+details.costume = []
+details.objects = ["テキスト", "光のエフェクト"]
+details.use_cases = ["ゲームの報酬表示", "イベント告知"]
+""";
+    #endregion
+
+    #region GEMMA_NN
+    public const string GEMMA_NN = """
+
+""";
+    public const string GEMMA_NN_C = """
+
+""";
+    #endregion
 }

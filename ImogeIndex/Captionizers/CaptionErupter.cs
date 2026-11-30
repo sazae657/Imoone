@@ -19,6 +19,8 @@ internal static class CaptionErupter
         public static readonly Regex InvalidEndChars = new Regex("[`]+\\Z", RegexOptions.Compiled, TimeSpan.FromSeconds(1));
         // 行全体が囲われている
         public static readonly Regex ExcesoQuote = new Regex("\\A[\"'](?<Content>.*)[\"']\\Z", RegexOptions.Compiled, TimeSpan.FromSeconds(1));
+        // 囲われた行の中でｴｽｹーﾌﾟされた " と \
+        public static readonly Regex EscapedChar = new Regex("\\\\(?<Char>[\"\\\\])", RegexOptions.Compiled, TimeSpan.FromSeconds(1));
 
         // 存在してはならない "
         public static readonly Regex InvalidQuote = new Regex("(\\])(?<Quote>[\"])\\Z", RegexOptions.Compiled, TimeSpan.FromSeconds(1));
@@ -87,6 +89,54 @@ internal static class CaptionErupter
     }
 
     /// <summary>
+    /// 配列の文字列要素間で欠落しているｶﾝﾏを補う
+    /// </summary>
+    /// <param name="value">配列の値部分</param>
+    /// <returns></returns>
+    static string InsertMissingCommas(string value)
+    {
+        var rs = new StringBuilder(value.Length + 8);
+        // 文字列内なら開きｸｫーﾄ、文字列外なら '\0'
+        var quote = '\0';
+        var escaped = false;
+        // 直前に文字列が閉じられ、まだ区切りが来ていない
+        var closed = false;
+        foreach (var c in value) {
+            if (quote != '\0') {
+                if (escaped) {
+                    escaped = false;
+                }
+                else if (quote == '"' && c == '\\') {
+                    escaped = true;
+                }
+                else if (c == quote) {
+                    quote = '\0';
+                    closed = true;
+                }
+                rs.Append(c);
+                continue;
+            }
+            if (c == '"' || c == '\'') {
+                if (closed) {
+                    // 末尾の空白の手前にｶﾝﾏを入れる
+                    var ws = 0;
+                    while (ws < rs.Length && char.IsWhiteSpace(rs[rs.Length - 1 - ws])) {
+                        ws++;
+                    }
+                    rs.Insert(rs.Length - ws, ',');
+                }
+                quote = c;
+                closed = false;
+            }
+            else if (!char.IsWhiteSpace(c)) {
+                closed = false;
+            }
+            rs.Append(c);
+        }
+        return rs.ToString();
+    }
+
+    /// <summary>
     /// 行単位で変な行を訂正できるだけ訂正
     /// </summary>
     /// <param name="toml"></param>
@@ -126,7 +176,8 @@ internal static class CaptionErupter
 
             m = Eruptings.ExcesoQuote.Match(line);
             if (m.Success) {
-                line = m.Groups["Content"].Value;
+                // 行ごと文字列化されている場合は中身がｴｽｹーﾌﾟされているので1段だけ戻す
+                line = Eruptings.EscapedChar.Replace(m.Groups["Content"].Value, "${Char}");
             }
 
             // 先頭の不正文字
@@ -149,6 +200,12 @@ internal static class CaptionErupter
                     m = Eruptings.InvalidQuote.Match(value);
                     if (m.Success) {
                         value = value.Remove(m.Groups["Quote"].Index, m.Groups["Quote"].Length);
+                        modified = true;
+                    }
+                    // 要素間のｶﾝﾏ欠落
+                    var commaed = InsertMissingCommas(value);
+                    if (commaed != value) {
+                        value = commaed;
                         modified = true;
                     }
                 }

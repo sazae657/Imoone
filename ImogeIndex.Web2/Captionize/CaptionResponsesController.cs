@@ -54,17 +54,22 @@ public class CaptionResponsesController {
     /// </summary>
     /// <param name="actual"></param>
     /// <param name="expected"></param>
-    [Theory]   
+    [Theory]
     [InlineData(CaptionReference.GEMMA_01, CaptionReference.GEMMA_01_C)]
     [InlineData(CaptionReference.GEMMA_02, CaptionReference.GEMMA_02_C)]
     [InlineData(CaptionReference.GEMMA_03, CaptionReference.GEMMA_03_C)]
     [InlineData(CaptionReference.GEMMA_04, CaptionReference.GEMMA_04_C)]
     [InlineData(CaptionReference.GEMMA_05, CaptionReference.GEMMA_05_C)]
-    [InlineData(CaptionReference.GEMMA_06, CaptionReference.GEMMA_06_C)]  
+    [InlineData(CaptionReference.GEMMA_06, CaptionReference.GEMMA_06_C)]
+    [InlineData(CaptionReference.GEMMA_07, CaptionReference.GEMMA_07_C)]
+    [InlineData(CaptionReference.GEMMA_08, CaptionReference.GEMMA_08_C)]
+    [InlineData(CaptionReference.GEMMA_09, CaptionReference.GEMMA_09_C)]
+    [InlineData(CaptionReference.GEMMA_10, CaptionReference.GEMMA_10_C)]
+    [InlineData(CaptionReference.GEMMA_11, CaptionReference.GEMMA_11_C)]
     public void FixableContent(string actual, string expected) {
-        Assert.ThrowsAny<Exception>(()=>TomlHelper.Parse<Gachas>(actual));
-        var ra = new TestCaptionizer().Parse(actual);
         var re = TomlHelper.Parse<Gachas>(expected);
+        var ra = new TestCaptionizer().Parse(actual);
+        Assert.ThrowsAny<Exception>(() => TomlHelper.Parse<Gachas>(actual));
         Assert.Equivalent(re, ra);
     }
 
@@ -104,6 +109,29 @@ public class CaptionResponsesController {
         Assert.NotNull(result);
         Assert.Equal("海辺", result.Details.Scene);
         Assert.Equal("人物なし", result.Details.Subjects);
+    }
+
+    /// <summary>
+    /// 配列要素間のｶﾝﾏ欠落を補う(要素内のｴｽｹーﾌﾟは壊さない)
+    /// </summary>
+    [Theory]
+    [InlineData("keywords = ['a' 'b']", new[] { "a", "b" })]
+    [InlineData("keywords = [\"a \\\" b\" \"c\"]", new[] { "a \" b", "c" })]
+    [InlineData("keywords = [\"a\",\"b\" \"c\"]", new[] { "a", "b", "c" })]
+    public void MissingCommaIsFixed(string response, string[] expected) {
+        var result = new TestCaptionizer().Parse(response);
+        Assert.NotNull(result);
+        Assert.Equal(expected, result.Keywords);
+    }
+
+    /// <summary>
+    /// 行ごと " で囲われｴｽｹーﾌﾟされた行を戻す
+    /// </summary>
+    [Fact]
+    public void EscapedQuotedLineIsFixed() {
+        var result = new TestCaptionizer().Parse("\"time_of_day = \\\"昼\\\"\"");
+        Assert.NotNull(result);
+        Assert.Equal("昼", result.TimeOfDay);
     }
 }
 
